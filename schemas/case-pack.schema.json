@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "ClaimKind": {
+      "enum": [
+        "POSITION",
+        "CONSTRAINT",
+        "SUCCESS_CRITERION",
+        "ASSUMPTION",
+        "APPROVAL_CONDITION",
+        "AUTHORITY",
+        "OPEN_QUESTION",
+        "CAPACITY",
+        "FORECAST",
+        "DEPENDENCY",
+        "MILESTONE",
+        "FEASIBILITY",
+        "RISK",
+        "NEED",
+        "ACCEPTANCE_CRITERION",
+        "PREFERENCE",
+        "UNTRUSTED_CONTENT"
+      ],
+      "title": "ClaimKind",
+      "type": "string"
+    },
+    "Stakeholder": {
+      "additionalProperties": false,
+      "properties": {
+        "accountabilities": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Accountabilities",
+          "type": "array"
+        },
+        "authority_scopes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Authority Scopes",
+          "type": "array"
+        },
+        "display_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "display_name",
+        "role",
+        "authority_scopes",
+        "accountabilities"
+      ],
+      "title": "Stakeholder",
+      "type": "object"
+    },
+    "Statement": {
+      "additionalProperties": false,
+      "properties": {
+        "exact_quote": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Exact Quote",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClaimKind"
+        },
+        "source_path": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Source Path",
+          "type": "string"
+        },
+        "stakeholder_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "title": "Stakeholder Id",
+          "type": "string"
+        },
+        "topic_id": {
+          "pattern": "^[a-z][a-z0-9_]{2,63}$",
+          "title": "Topic Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "stakeholder_id",
+        "topic_id",
+        "kind",
+        "source_path",
+        "exact_quote"
+      ],
+      "title": "Statement",
+      "type": "object"
+    },
+    "Topic": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{2,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "Topic",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Artifact Digest",
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "stakeholders": {
+      "items": {
+        "$ref": "#/$defs/Stakeholder"
+      },
+      "title": "Stakeholders",
+      "type": "array"
+    },
+    "statements": {
+      "items": {
+        "$ref": "#/$defs/Statement"
+      },
+      "title": "Statements",
+      "type": "array"
+    },
+    "topics": {
+      "items": {
+        "$ref": "#/$defs/Topic"
+      },
+      "title": "Topics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "artifact_digest",
+    "stakeholders",
+    "topics",
+    "statements"
+  ],
+  "title": "CasePack",
+  "type": "object"
+}
