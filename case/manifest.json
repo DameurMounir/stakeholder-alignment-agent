@@ -1,0 +1,64 @@
+{
+  "algorithm": "sha256",
+  "artifact_digest": "79cadb2aa17a9af5cf03b11103639bb2062f7ed9f94c7c1517b00d81e937a7bb",
+  "case_id": "ATLAS-ALIGN-001",
+  "files": [
+    {
+      "path": "case/decision-question.md",
+      "sha256": "8ab5ff540a035d795897d4f2f74069b3136ac852e7d9dec2314b1fb6ff028901"
+    },
+    {
+      "path": "case/stakeholders.json",
+      "sha256": "b2986e939e4b337dc7144181f7e903287b003f1c741f6c6b361bbac97af99a5e"
+    },
+    {
+      "path": "case/topics.json",
+      "sha256": "5d970d4cfc5ac75dd53d8c5f610345a56938627c3bea78d044eb537e2bfa1079"
+    },
+    {
+      "path": "case/statements.json",
+      "sha256": "317eeaf8ac52dd53bd790a45c5c0968e1d4c9b0dd5bab3684e6c00930143027d"
+    },
+    {
+      "path": "case/sources/01-sponsor-brief.md",
+      "sha256": "bf85dc992d2a9f1219f7203a6c4fb92744139a4bd58b3ac48a87de38f5029c05"
+    },
+    {
+      "path": "case/sources/02-product-workshop.md",
+      "sha256": "5dd4f2f7aa6171fb4e35c5cd05a42ead53d9ade9acfd714c078bf5726d159541"
+    },
+    {
+      "path": "case/sources/03-risk-memo.md",
+      "sha256": "5d145b3facfa80503a4cc238c91b27170c3dd5dfd1ceb298736bb1385302966a"
+    },
+    {
+      "path": "case/sources/04-compliance-review.md",
+      "sha256": "e2b20656740523102368ed6be64fb5078cc8a4d7c2133f73c7343fe85597d7ad"
+    },
+    {
+      "path": "case/sources/05-operations-capacity.md",
+      "sha256": "e283ff788b70e7646bae852e5bd8a3dd9c2981e79f32fe250a92885d25722743"
+    },
+    {
+      "path": "case/sources/06-engineering-readiness.md",
+      "sha256": "aeee94ce56acedf0f13ed71c2a58fb88fd59c14410d60014294541fc0de906d0"
+    },
+    {
+      "path": "case/sources/07-support-readiness.md",
+      "sha256": "363be75433748aa1ae72e7c3933442642eb559c4846f3592aeaf7c51a267d8f4"
+    },
+    {
+      "path": "case/sources/08-finance-note.md",
+      "sha256": "23461e4367239d5bfa653426c2faf6558964af00d063f22e954927f6cde4ef59"
+    },
+    {
+      "path": "case/sources/09-customer-panel.md",
+      "sha256": "fc87db1c22b206c69fca269ebfd342df8a1990247343f7e9fa8ed4b4ec6d8ad7"
+    },
+    {
+      "path": "case/sources/10-governance-note.md",
+      "sha256": "60d0bad3593659c8901417faa98e1358cd0f82f4ad2cdb4d155730c730b4792b"
+    }
+  ],
+  "frozen_at": "2026-09-18T12:00:00Z"
+}

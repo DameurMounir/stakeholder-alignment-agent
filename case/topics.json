@@ -1,0 +1,49 @@
+{
+  "case_id": "ATLAS-ALIGN-001",
+  "topics": [
+    {
+      "id": "launch_timing",
+      "label": "Launch timing"
+    },
+    {
+      "id": "rollout_scope",
+      "label": "Rollout scope"
+    },
+    {
+      "id": "activation_control",
+      "label": "Activation control"
+    },
+    {
+      "id": "legal_readiness",
+      "label": "Legal readiness"
+    },
+    {
+      "id": "operational_capacity",
+      "label": "Operational capacity"
+    },
+    {
+      "id": "support_readiness",
+      "label": "Support readiness"
+    },
+    {
+      "id": "technical_readiness",
+      "label": "Technical readiness"
+    },
+    {
+      "id": "budget",
+      "label": "Budget"
+    },
+    {
+      "id": "decision_authority",
+      "label": "Decision authority"
+    },
+    {
+      "id": "success_measure",
+      "label": "Success measure"
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility"
+    }
+  ]
+}

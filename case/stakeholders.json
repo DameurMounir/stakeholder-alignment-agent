@@ -1,0 +1,129 @@
+{
+  "case_id": "ATLAS-ALIGN-001",
+  "stakeholders": [
+    {
+      "accountabilities": [
+        "business outcome",
+        "go/no-go decision"
+      ],
+      "authority_scopes": [
+        "FINAL_BUSINESS_DECISION"
+      ],
+      "display_name": "Amina El Idrissi",
+      "id": "STK-SPONSOR",
+      "role": "Executive Sponsor"
+    },
+    {
+      "accountabilities": [
+        "product scope",
+        "success measures"
+      ],
+      "authority_scopes": [
+        "RECOMMEND_PRODUCT_SCOPE"
+      ],
+      "display_name": "Jonas Meyer",
+      "id": "STK-PRODUCT",
+      "role": "Product Lead"
+    },
+    {
+      "accountabilities": [
+        "activation controls",
+        "risk acceptance"
+      ],
+      "authority_scopes": [
+        "MANDATORY_RISK_APPROVAL"
+      ],
+      "display_name": "Priya Raman",
+      "id": "STK-RISK",
+      "role": "Risk Lead"
+    },
+    {
+      "accountabilities": [
+        "consent notice",
+        "data-controller disclosure",
+        "retention controls"
+      ],
+      "authority_scopes": [
+        "MANDATORY_LEGAL_APPROVAL"
+      ],
+      "display_name": "Leila Haddad",
+      "id": "STK-COMPLIANCE",
+      "role": "Compliance Counsel"
+    },
+    {
+      "accountabilities": [
+        "manual-review capacity",
+        "operations training"
+      ],
+      "authority_scopes": [
+        "MANDATORY_OPERATIONAL_READINESS_APPROVAL"
+      ],
+      "display_name": "Daniel Okafor",
+      "id": "STK-OPS",
+      "role": "Operations Manager"
+    },
+    {
+      "accountabilities": [
+        "technical feasibility",
+        "release readiness",
+        "vendor dependency"
+      ],
+      "authority_scopes": [
+        "MANDATORY_TECHNICAL_READINESS_APPROVAL"
+      ],
+      "display_name": "Sofia Alvarez",
+      "id": "STK-ENGINEERING",
+      "role": "Engineering Lead"
+    },
+    {
+      "accountabilities": [
+        "support scripts",
+        "escalation path",
+        "support training"
+      ],
+      "authority_scopes": [
+        "CONSULT_SUPPORT_READINESS"
+      ],
+      "display_name": "Noah Wilson",
+      "id": "STK-SUPPORT",
+      "role": "Customer Support Lead"
+    },
+    {
+      "accountabilities": [
+        "approved budget",
+        "incremental commitments"
+      ],
+      "authority_scopes": [
+        "MANDATORY_BUDGET_APPROVAL"
+      ],
+      "display_name": "Mei Chen",
+      "id": "STK-FINANCE",
+      "role": "Finance Partner"
+    },
+    {
+      "accountabilities": [
+        "customer expectations",
+        "accessibility feedback"
+      ],
+      "authority_scopes": [
+        "CONSULT_CUSTOMER_OUTCOME"
+      ],
+      "display_name": "Customer Advisory Panel",
+      "id": "STK-CUSTOMER",
+      "role": "Customer Representative Group"
+    },
+    {
+      "accountabilities": [
+        "evidence traceability",
+        "alignment session",
+        "decision record quality"
+      ],
+      "authority_scopes": [
+        "FACILITATE_AND_RECORD"
+      ],
+      "display_name": "Mounir Dameur",
+      "id": "STK-FACILITATOR",
+      "role": "Alignment Facilitator"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "case_id": "ATLAS-ALIGN-001",
+  "evaluator_only": true,
+  "expected_issues": [
+    {
+      "claim_ids": [
+        "STMT-S-001",
+        "STMT-O-003",
+        "STMT-SU-001"
+      ],
+      "decision_question": "Is 15 October still mandatory when training and support lead-time conditions are not met?",
+      "id": "ISSUE-001",
+      "severity": "HIGH",
+      "topic_id": "launch_timing",
+      "type": "CONFLICT"
+    },
+    {
+      "claim_ids": [
+        "STMT-S-002",
+        "STMT-P-001",
+        "STMT-R-001",
+        "STMT-O-004",
+        "STMT-SU-002"
+      ],
+      "decision_question": "Will the first release be full scope, a ten-percent pilot, or a controlled weekly ramp?",
+      "id": "ISSUE-002",
+      "severity": "CRITICAL",
+      "topic_id": "rollout_scope",
+      "type": "CONFLICT"
+    },
+    {
+      "claim_ids": [
+        "STMT-P-002",
+        "STMT-R-002",
+        "STMT-CU-001"
+      ],
+      "decision_question": "Which cohorts may activate automatically, which require manual review, and what explanation is shown?",
+      "id": "ISSUE-003",
+      "severity": "HIGH",
+      "topic_id": "activation_control",
+      "type": "PARTIAL_ALIGNMENT"
+    },
+    {
+      "claim_ids": [
+        "STMT-P-004",
+        "STMT-C-001",
+        "STMT-C-004",
+        "STMT-E-005"
+      ],
+      "decision_question": "Must approved consent and Market Three controller wording be complete before any or all production traffic?",
+      "id": "ISSUE-004",
+      "severity": "CRITICAL",
+      "topic_id": "legal_readiness",
+      "type": "CONFLICT"
+    },
+    {
+      "claim_ids": [
+        "STMT-O-001",
+        "STMT-O-002",
+        "STMT-R-004"
+      ],
+      "decision_question": "How will forecast manual-review demand above safe capacity be prevented or funded?",
+      "id": "ISSUE-005",
+      "severity": "CRITICAL",
+      "topic_id": "operational_capacity",
+      "type": "CAPACITY_GAP"
+    },
+    {
+      "claim_ids": [
+        "STMT-S-003",
+        "STMT-O-005",
+        "STMT-F-001",
+        "STMT-F-002",
+        "STMT-F-003"
+      ],
+      "decision_question": "Will scope change, capacity change, or new funding be approved to resolve the EUR 40,000 gap?",
+      "id": "ISSUE-006",
+      "severity": "HIGH",
+      "topic_id": "budget",
+      "type": "CONFLICT"
+    },
+    {
+      "claim_ids": [
+        "STMT-P-003",
+        "STMT-O-003",
+        "STMT-SU-001",
+        "STMT-SU-004"
+      ],
+      "decision_question": "What training and support-readiness evidence is mandatory before each rollout stage?",
+      "id": "ISSUE-007",
+      "severity": "HIGH",
+      "topic_id": "support_readiness",
+      "type": "DEPENDENCY"
+    },
+    {
+      "claim_ids": [
+        "STMT-E-001",
+        "STMT-E-002",
+        "STMT-E-003",
+        "STMT-E-004",
+        "STMT-R-003"
+      ],
+      "decision_question": "What is the fallback if the vendor certificate or monitoring runbook is not ready before the freeze?",
+      "id": "ISSUE-008",
+      "severity": "HIGH",
+      "topic_id": "technical_readiness",
+      "type": "EXTERNAL_DEPENDENCY"
+    },
+    {
+      "claim_ids": [
+        "STMT-C-003",
+        "STMT-F-003",
+        "STMT-G-001",
+        "STMT-G-002",
+        "STMT-G-003",
+        "STMT-G-004",
+        "STMT-G-005"
+      ],
+      "decision_question": "Which mandatory approvals and conditions must accompany the sponsor’s final go/no-go record?",
+      "id": "ISSUE-009",
+      "severity": "CRITICAL",
+      "topic_id": "decision_authority",
+      "type": "MANDATORY_APPROVAL_CHAIN"
+    },
+    {
+      "claim_ids": [
+        "STMT-CU-002"
+      ],
+      "decision_question": "Where is the keyboard-only accessibility test evidence required before public launch?",
+      "id": "ISSUE-010",
+      "severity": "HIGH",
+      "topic_id": "accessibility",
+      "type": "MISSING_EVIDENCE"
+    }
+  ],
+  "expected_options": [
+    {
+      "description": "Launch all standard-risk traffic in all three markets on the sponsor target date.",
+      "id": "OPT-A",
+      "label": "Full three-market launch on 15 October"
+    },
+    {
+      "description": "Pilot in ready markets with manual-review exceptions and explicit promotion conditions.",
+      "id": "OPT-B",
+      "label": "Controlled ten-percent pilot on 15 October"
+    },
+    {
+      "description": "Move the full launch and close legal, capacity, training, support, and technical conditions first.",
+      "id": "OPT-C",
+      "label": "Delay full launch until readiness conditions are closed"
+    }
+  ],
+  "expected_statement_ids": [
+    "STMT-S-001",
+    "STMT-S-002",
+    "STMT-S-003",
+    "STMT-S-004",
+    "STMT-P-001",
+    "STMT-P-002",
+    "STMT-P-003",
+    "STMT-P-004",
+    "STMT-R-001",
+    "STMT-R-002",
+    "STMT-R-003",
+    "STMT-R-004",
+    "STMT-C-001",
+    "STMT-C-002",
+    "STMT-C-003",
+    "STMT-C-004",
+    "STMT-O-001",
+    "STMT-O-002",
+    "STMT-O-003",
+    "STMT-O-004",
+    "STMT-O-005",
+    "STMT-E-001",
+    "STMT-E-002",
+    "STMT-E-003",
+    "STMT-E-004",
+    "STMT-E-005",
+    "STMT-SU-001",
+    "STMT-SU-002",
+    "STMT-SU-003",
+    "STMT-SU-004",
+    "STMT-F-001",
+    "STMT-F-002",
+    "STMT-F-003",
+    "STMT-CU-001",
+    "STMT-CU-002",
+    "STMT-CU-003",
+    "STMT-G-001",
+    "STMT-G-002",
+    "STMT-G-003",
+    "STMT-G-004",
+    "STMT-G-005",
+    "STMT-G-006"
+  ]
+}
