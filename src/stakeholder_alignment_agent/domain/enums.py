@@ -54,3 +54,21 @@ class AnalysisStatus(StrEnum):
     CONFIRMED = "CONFIRMED"
     REVISION_REQUESTED = "REVISION_REQUESTED"
     REJECTED = "REJECTED"
+
+
+class ReviewAction(StrEnum):
+    CONFIRM = "CONFIRM"
+    REQUEST_REVISION = "REQUEST_REVISION"
+    REJECT = "REJECT"
+
+
+class DecisionOutcome(StrEnum):
+    GO = "GO"
+    CONDITIONAL_GO = "CONDITIONAL_GO"
+    NO_GO = "NO_GO"
+
+
+class ApprovalOutcome(StrEnum):
+    APPROVED = "APPROVED"
+    CONDITIONAL = "CONDITIONAL"
+    REFUSED = "REFUSED"
