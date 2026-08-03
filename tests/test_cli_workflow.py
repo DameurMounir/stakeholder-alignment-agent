@@ -123,6 +123,7 @@ def test_cli_executes_confirm_decide_and_export_vertical(
     )
     capsys.readouterr()
     packet = json.loads(json_packet.read_text(encoding="utf-8"))
+    assert packet["review_status"] == "CONFIRMED"
     assert packet["business_decision"]["outcome"] == "GO"
 
 

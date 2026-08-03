@@ -23,6 +23,7 @@ def render_json(
         raise ExportNotAllowed("analysis must be human-confirmed before export")
     payload = {
         "packet_type": "HUMAN_CONFIRMED_ALIGNMENT_PACKET",
+        "review_status": status.value,
         "analysis_digest": analysis_digest,
         "analysis": analysis.model_dump(mode="json"),
         "business_decision": None if decision is None else decision.model_dump(mode="json"),

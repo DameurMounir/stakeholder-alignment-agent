@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a reproducible defect in the code, controls, CLI, or public case.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not include credentials, private organizational evidence, personal
+        meeting notes, or confidential stakeholder information.
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: What happened, including the exact command or public fixture used?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What deterministic control or documented behavior did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Provide bounded steps using synthetic or public data only.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Commit or release
+      placeholder: v0.1.0 or a commit SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: public_boundary
+    attributes:
+      label: Public-boundary confirmation
+      options:
+        - I confirm this report contains only public or synthetic information.
+    validations:
+      required: true

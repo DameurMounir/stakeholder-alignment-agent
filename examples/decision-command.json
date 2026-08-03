@@ -1,0 +1,60 @@
+{
+  "approvals": [
+    {
+      "approver_id": "USR-STK-COMPLIANCE",
+      "authority_scope": "MANDATORY_LEGAL_APPROVAL",
+      "comment": "Recorded by the named authority for the fictional demonstration.",
+      "conditions": [
+        "Deploy approved consent and controller wording before pilot traffic."
+      ],
+      "outcome": "CONDITIONAL",
+      "stakeholder_id": "STK-COMPLIANCE"
+    },
+    {
+      "approver_id": "USR-STK-RISK",
+      "authority_scope": "MANDATORY_RISK_APPROVAL",
+      "comment": "Recorded by the named authority for the fictional demonstration.",
+      "conditions": [],
+      "outcome": "APPROVED",
+      "stakeholder_id": "STK-RISK"
+    },
+    {
+      "approver_id": "USR-STK-FINANCE",
+      "authority_scope": "MANDATORY_BUDGET_APPROVAL",
+      "comment": "Recorded by the named authority for the fictional demonstration.",
+      "conditions": [],
+      "outcome": "APPROVED",
+      "stakeholder_id": "STK-FINANCE"
+    },
+    {
+      "approver_id": "USR-STK-ENGINEERING",
+      "authority_scope": "MANDATORY_TECHNICAL_READINESS_APPROVAL",
+      "comment": "Recorded by the named authority for the fictional demonstration.",
+      "conditions": [
+        "Attach the vendor certificate and monitoring runbook before activation."
+      ],
+      "outcome": "CONDITIONAL",
+      "stakeholder_id": "STK-ENGINEERING"
+    },
+    {
+      "approver_id": "USR-STK-OPS",
+      "authority_scope": "MANDATORY_OPERATIONAL_READINESS_APPROVAL",
+      "comment": "Recorded by the named authority for the fictional demonstration.",
+      "conditions": [
+        "Stop promotion when the manual-review queue exceeds the agreed threshold."
+      ],
+      "outcome": "CONDITIONAL",
+      "stakeholder_id": "STK-OPS"
+    }
+  ],
+  "decision_owner_id": "STK-SPONSOR",
+  "open_conditions": [
+    "Close approved legal wording before pilot traffic.",
+    "Attach vendor-certificate and monitoring evidence.",
+    "Stop promotion if the manual-review queue exceeds the agreed threshold."
+  ],
+  "outcome": "CONDITIONAL_GO",
+  "rationale": "The sponsor selected the controlled ten-percent pilot after the five scoped authorities recorded their positions. Promotion remains a separate human decision.",
+  "run_id": "RUN-PUBLIC-DEMO-001",
+  "selected_option_id": "OPT-B"
+}

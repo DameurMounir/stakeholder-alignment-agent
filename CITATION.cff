@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or its original synthetic case material, please cite
+  it using the metadata below.
+title: Stakeholder Alignment Agent
+version: 0.1.0
+date-released: 2026-08-03
+type: software
+authors:
+  - family-names: Dameur
+    given-names: Mounir
+repository-code: https://github.com/DameurMounir/stakeholder-alignment-agent
+url: https://github.com/DameurMounir/stakeholder-alignment-agent
+license: Apache-2.0
+abstract: >-
+  Evidence-linked stakeholder alignment analysis with deterministic controls,
+  unranked decision options, scoped human approvals, and human decision
+  authority, demonstrated on a frozen fictional case.
+keywords:
+  - artificial intelligence
+  - business analysis
+  - decision support
+  - human in the loop
+  - stakeholder alignment
+  - traceability

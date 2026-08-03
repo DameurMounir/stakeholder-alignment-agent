@@ -1,0 +1,658 @@
+{
+  "analysis": {
+    "approval_requirements": [
+      {
+        "authority_scope": "MANDATORY_LEGAL_APPROVAL",
+        "evidence_statement_ids": [
+          "STMT-C-003",
+          "STMT-G-002"
+        ],
+        "required": true,
+        "stakeholder_id": "STK-COMPLIANCE"
+      },
+      {
+        "authority_scope": "MANDATORY_RISK_APPROVAL",
+        "evidence_statement_ids": [
+          "STMT-R-003",
+          "STMT-G-002"
+        ],
+        "required": true,
+        "stakeholder_id": "STK-RISK"
+      },
+      {
+        "authority_scope": "MANDATORY_BUDGET_APPROVAL",
+        "evidence_statement_ids": [
+          "STMT-F-003",
+          "STMT-G-002"
+        ],
+        "required": true,
+        "stakeholder_id": "STK-FINANCE"
+      },
+      {
+        "authority_scope": "MANDATORY_TECHNICAL_READINESS_APPROVAL",
+        "evidence_statement_ids": [
+          "STMT-E-004",
+          "STMT-G-002"
+        ],
+        "required": true,
+        "stakeholder_id": "STK-ENGINEERING"
+      },
+      {
+        "authority_scope": "MANDATORY_OPERATIONAL_READINESS_APPROVAL",
+        "evidence_statement_ids": [
+          "STMT-O-003",
+          "STMT-G-002"
+        ],
+        "required": true,
+        "stakeholder_id": "STK-OPS"
+      }
+    ],
+    "artifact_digest": "79cadb2aa17a9af5cf03b11103639bb2062f7ed9f94c7c1517b00d81e937a7bb",
+    "case_id": "ATLAS-ALIGN-001",
+    "created_at": "2026-08-03T12:00:00Z",
+    "issues": [
+      {
+        "citations": [
+          {
+            "exact_quote": "The public launch date is 15 October 2026 and moving it requires my explicit decision.",
+            "source_path": "case/sources/01-sponsor-brief.md",
+            "source_sha256": "bf85dc992d2a9f1219f7203a6c4fb92744139a4bd58b3ac48a87de38f5029c05",
+            "statement_id": "STMT-S-001"
+          },
+          {
+            "exact_quote": "Operations requires four weeks of completed training before a full launch.",
+            "source_path": "case/sources/05-operations-capacity.md",
+            "source_sha256": "e283ff788b70e7646bae852e5bd8a3dd9c2981e79f32fe250a92885d25722743",
+            "statement_id": "STMT-O-003"
+          },
+          {
+            "exact_quote": "Support needs the final workflow and escalation matrix ten business days before serving live applicants.",
+            "source_path": "case/sources/07-support-readiness.md",
+            "source_sha256": "363be75433748aa1ae72e7c3933442642eb559c4846f3592aeaf7c51a267d8f4",
+            "statement_id": "STMT-SU-001"
+          }
+        ],
+        "decision_question": "Is 15 October still mandatory when training and support lead-time conditions are not met?",
+        "id": "ISSUE-001",
+        "severity": "HIGH",
+        "summary": "The sponsor date is fixed while operations training and support lead-time evidence impose later readiness conditions.",
+        "topic_id": "launch_timing",
+        "type": "CONFLICT"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "The first public release should include every standard-risk applicant in the three launch markets.",
+            "source_path": "case/sources/01-sponsor-brief.md",
+            "source_sha256": "bf85dc992d2a9f1219f7203a6c4fb92744139a4bd58b3ac48a87de38f5029c05",
+            "statement_id": "STMT-S-002"
+          },
+          {
+            "exact_quote": "Product is planning a full launch in all three markets on 15 October 2026.",
+            "source_path": "case/sources/02-product-workshop.md",
+            "source_sha256": "5dd4f2f7aa6171fb4e35c5cd05a42ead53d9ade9acfd714c078bf5726d159541",
+            "statement_id": "STMT-P-001"
+          },
+          {
+            "exact_quote": "Risk will approve only a ten-percent controlled pilot for the first fourteen calendar days.",
+            "source_path": "case/sources/03-risk-memo.md",
+            "source_sha256": "5d145b3facfa80503a4cc238c91b27170c3dd5dfd1ceb298736bb1385302966a",
+            "statement_id": "STMT-R-001"
+          },
+          {
+            "exact_quote": "A twenty-five-percent weekly ramp is acceptable if daily queues stay below 300 open cases.",
+            "source_path": "case/sources/05-operations-capacity.md",
+            "source_sha256": "e283ff788b70e7646bae852e5bd8a3dd9c2981e79f32fe250a92885d25722743",
+            "statement_id": "STMT-O-004"
+          },
+          {
+            "exact_quote": "English and French scripts are ready; the Market Three script has not been translated or approved.",
+            "source_path": "case/sources/07-support-readiness.md",
+            "source_sha256": "363be75433748aa1ae72e7c3933442642eb559c4846f3592aeaf7c51a267d8f4",
+            "statement_id": "STMT-SU-002"
+          }
+        ],
+        "decision_question": "Will the first release be full scope, a ten-percent pilot, or a controlled weekly ramp?",
+        "id": "ISSUE-002",
+        "severity": "CRITICAL",
+        "summary": "Full three-market scope conflicts with the Risk pilot limit, the Operations ramp, and missing Market Three support material.",
+        "topic_id": "rollout_scope",
+        "type": "CONFLICT"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "Standard-risk applicants should be activated automatically immediately after identity checks pass.",
+            "source_path": "case/sources/02-product-workshop.md",
+            "source_sha256": "5dd4f2f7aa6171fb4e35c5cd05a42ead53d9ade9acfd714c078bf5726d159541",
+            "statement_id": "STMT-P-002"
+          },
+          {
+            "exact_quote": "Applicants with a new-country address or a document mismatch require manual Risk Review before activation.",
+            "source_path": "case/sources/03-risk-memo.md",
+            "source_sha256": "5d145b3facfa80503a4cc238c91b27170c3dd5dfd1ceb298736bb1385302966a",
+            "statement_id": "STMT-R-002"
+          },
+          {
+            "exact_quote": "Applicants expect a clear explanation when activation is delayed for manual review.",
+            "source_path": "case/sources/09-customer-panel.md",
+            "source_sha256": "fc87db1c22b206c69fca269ebfd342df8a1990247343f7e9fa8ed4b4ec6d8ad7",
+            "statement_id": "STMT-CU-001"
+          }
+        ],
+        "decision_question": "Which cohorts may activate automatically, which require manual review, and what explanation is shown?",
+        "id": "ISSUE-003",
+        "severity": "HIGH",
+        "summary": "Automatic activation can coexist with manual exceptions, but the exception cohort and applicant explanation require agreement.",
+        "topic_id": "activation_control",
+        "type": "PARTIAL_ALIGNMENT"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "Consent wording can be updated in the first maintenance release if legal review is late.",
+            "source_path": "case/sources/02-product-workshop.md",
+            "source_sha256": "5dd4f2f7aa6171fb4e35c5cd05a42ead53d9ade9acfd714c078bf5726d159541",
+            "statement_id": "STMT-P-004"
+          },
+          {
+            "exact_quote": "The final consent notice must be approved and deployed before any production applicant enters the new flow.",
+            "source_path": "case/sources/04-compliance-review.md",
+            "source_sha256": "e2b20656740523102368ed6be64fb5078cc8a4d7c2133f73c7343fe85597d7ad",
+            "statement_id": "STMT-C-001"
+          },
+          {
+            "exact_quote": "The current draft does not state which entity is the data controller in Market Three.",
+            "source_path": "case/sources/04-compliance-review.md",
+            "source_sha256": "e2b20656740523102368ed6be64fb5078cc8a4d7c2133f73c7343fe85597d7ad",
+            "statement_id": "STMT-C-004"
+          },
+          {
+            "exact_quote": "Engineering cannot certify all three markets until Market Three controller wording is final.",
+            "source_path": "case/sources/06-engineering-readiness.md",
+            "source_sha256": "aeee94ce56acedf0f13ed71c2a58fb88fd59c14410d60014294541fc0de906d0",
+            "statement_id": "STMT-E-005"
+          }
+        ],
+        "decision_question": "Must approved consent and Market Three controller wording be complete before any or all production traffic?",
+        "id": "ISSUE-004",
+        "severity": "CRITICAL",
+        "summary": "Product assumes consent wording may follow launch while Compliance and Engineering require approved legal wording first.",
+        "topic_id": "legal_readiness",
+        "type": "CONFLICT"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "Operations can safely process 350 manual-review cases per day with the current team.",
+            "source_path": "case/sources/05-operations-capacity.md",
+            "source_sha256": "e283ff788b70e7646bae852e5bd8a3dd9c2981e79f32fe250a92885d25722743",
+            "statement_id": "STMT-O-001"
+          },
+          {
+            "exact_quote": "A full three-market launch is expected to create between 520 and 700 manual-review cases per day during week one.",
+            "source_path": "case/sources/05-operations-capacity.md",
+            "source_sha256": "e283ff788b70e7646bae852e5bd8a3dd9c2981e79f32fe250a92885d25722743",
+            "statement_id": "STMT-O-002"
+          },
+          {
+            "exact_quote": "Risk does not approve a launch that treats missing manual-review capacity as an accepted risk.",
+            "source_path": "case/sources/03-risk-memo.md",
+            "source_sha256": "5d145b3facfa80503a4cc238c91b27170c3dd5dfd1ceb298736bb1385302966a",
+            "statement_id": "STMT-R-004"
+          }
+        ],
+        "decision_question": "How will forecast manual-review demand above safe capacity be prevented or funded?",
+        "id": "ISSUE-005",
+        "severity": "CRITICAL",
+        "summary": "Forecast daily manual-review demand exceeds current safe capacity by 170 to 350 cases.",
+        "topic_id": "operational_capacity",
+        "type": "CAPACITY_GAP"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "The total change budget must not exceed EUR 180,000.",
+            "source_path": "case/sources/01-sponsor-brief.md",
+            "source_sha256": "bf85dc992d2a9f1219f7203a6c4fb92744139a4bd58b3ac48a87de38f5029c05",
+            "statement_id": "STMT-S-003"
+          },
+          {
+            "exact_quote": "Meeting the full-launch date with current controls requires four temporary reviewers costing EUR 40,000.",
+            "source_path": "case/sources/05-operations-capacity.md",
+            "source_sha256": "e283ff788b70e7646bae852e5bd8a3dd9c2981e79f32fe250a92885d25722743",
+            "statement_id": "STMT-O-005"
+          },
+          {
+            "exact_quote": "The approved programme budget is EUR 180,000 and no contingency remains.",
+            "source_path": "case/sources/08-finance-note.md",
+            "source_sha256": "23461e4367239d5bfa653426c2faf6558964af00d063f22e954927f6cde4ef59",
+            "statement_id": "STMT-F-001"
+          },
+          {
+            "exact_quote": "The four temporary reviewers are not funded in the approved budget.",
+            "source_path": "case/sources/08-finance-note.md",
+            "source_sha256": "23461e4367239d5bfa653426c2faf6558964af00d063f22e954927f6cde4ef59",
+            "statement_id": "STMT-F-002"
+          },
+          {
+            "exact_quote": "Finance approval is required before any commitment that increases the approved budget.",
+            "source_path": "case/sources/08-finance-note.md",
+            "source_sha256": "23461e4367239d5bfa653426c2faf6558964af00d063f22e954927f6cde4ef59",
+            "statement_id": "STMT-F-003"
+          }
+        ],
+        "decision_question": "Will scope change, capacity change, or new funding be approved to resolve the EUR 40,000 gap?",
+        "id": "ISSUE-006",
+        "severity": "HIGH",
+        "summary": "The operational capacity proposal needs EUR 40,000 that is outside a fully allocated EUR 180,000 budget.",
+        "topic_id": "budget",
+        "type": "CONFLICT"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "Support training can finish during the first week after launch because the workflow is simple.",
+            "source_path": "case/sources/02-product-workshop.md",
+            "source_sha256": "5dd4f2f7aa6171fb4e35c5cd05a42ead53d9ade9acfd714c078bf5726d159541",
+            "statement_id": "STMT-P-003"
+          },
+          {
+            "exact_quote": "Operations requires four weeks of completed training before a full launch.",
+            "source_path": "case/sources/05-operations-capacity.md",
+            "source_sha256": "e283ff788b70e7646bae852e5bd8a3dd9c2981e79f32fe250a92885d25722743",
+            "statement_id": "STMT-O-003"
+          },
+          {
+            "exact_quote": "Support needs the final workflow and escalation matrix ten business days before serving live applicants.",
+            "source_path": "case/sources/07-support-readiness.md",
+            "source_sha256": "363be75433748aa1ae72e7c3933442642eb559c4846f3592aeaf7c51a267d8f4",
+            "statement_id": "STMT-SU-001"
+          },
+          {
+            "exact_quote": "A full launch before training is complete will increase avoidable escalations.",
+            "source_path": "case/sources/07-support-readiness.md",
+            "source_sha256": "363be75433748aa1ae72e7c3933442642eb559c4846f3592aeaf7c51a267d8f4",
+            "statement_id": "STMT-SU-004"
+          }
+        ],
+        "decision_question": "What training and support-readiness evidence is mandatory before each rollout stage?",
+        "id": "ISSUE-007",
+        "severity": "HIGH",
+        "summary": "Product assumes post-launch training while Operations and Support require readiness before full live demand.",
+        "topic_id": "support_readiness",
+        "type": "DEPENDENCY"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "The application code is scheduled to be feature-complete on 30 September 2026.",
+            "source_path": "case/sources/06-engineering-readiness.md",
+            "source_sha256": "aeee94ce56acedf0f13ed71c2a58fb88fd59c14410d60014294541fc0de906d0",
+            "statement_id": "STMT-E-001"
+          },
+          {
+            "exact_quote": "The identity-provider production certificate is due on 5 October 2026 and is controlled by the vendor.",
+            "source_path": "case/sources/06-engineering-readiness.md",
+            "source_sha256": "aeee94ce56acedf0f13ed71c2a58fb88fd59c14410d60014294541fc0de906d0",
+            "statement_id": "STMT-E-002"
+          },
+          {
+            "exact_quote": "Production changes are frozen from 8 October through 12 October 2026.",
+            "source_path": "case/sources/06-engineering-readiness.md",
+            "source_sha256": "aeee94ce56acedf0f13ed71c2a58fb88fd59c14410d60014294541fc0de906d0",
+            "statement_id": "STMT-E-003"
+          },
+          {
+            "exact_quote": "Engineering can support a ten-percent pilot on 15 October if the certificate arrives by 5 October.",
+            "source_path": "case/sources/06-engineering-readiness.md",
+            "source_sha256": "aeee94ce56acedf0f13ed71c2a58fb88fd59c14410d60014294541fc0de906d0",
+            "statement_id": "STMT-E-004"
+          },
+          {
+            "exact_quote": "Risk approval depends on a signed model-monitoring runbook and daily exception reporting.",
+            "source_path": "case/sources/03-risk-memo.md",
+            "source_sha256": "5d145b3facfa80503a4cc238c91b27170c3dd5dfd1ceb298736bb1385302966a",
+            "statement_id": "STMT-R-003"
+          }
+        ],
+        "decision_question": "What is the fallback if the vendor certificate or monitoring runbook is not ready before the freeze?",
+        "id": "ISSUE-008",
+        "severity": "HIGH",
+        "summary": "Pilot feasibility depends on a vendor certificate and monitoring runbook before a production freeze.",
+        "topic_id": "technical_readiness",
+        "type": "EXTERNAL_DEPENDENCY"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "Compliance may block production use when a mandatory legal control is absent, even when the business sponsor supports launch.",
+            "source_path": "case/sources/04-compliance-review.md",
+            "source_sha256": "e2b20656740523102368ed6be64fb5078cc8a4d7c2133f73c7343fe85597d7ad",
+            "statement_id": "STMT-C-003"
+          },
+          {
+            "exact_quote": "Finance approval is required before any commitment that increases the approved budget.",
+            "source_path": "case/sources/08-finance-note.md",
+            "source_sha256": "23461e4367239d5bfa653426c2faf6558964af00d063f22e954927f6cde4ef59",
+            "statement_id": "STMT-F-003"
+          },
+          {
+            "exact_quote": "The sponsor owns the final go-or-no-go business decision.",
+            "source_path": "case/sources/10-governance-note.md",
+            "source_sha256": "60d0bad3593659c8901417faa98e1358cd0f82f4ad2cdb4d155730c730b4792b",
+            "statement_id": "STMT-G-001"
+          },
+          {
+            "exact_quote": "Compliance, Risk, Finance, Engineering, and Operations each approve only the control area assigned to them.",
+            "source_path": "case/sources/10-governance-note.md",
+            "source_sha256": "60d0bad3593659c8901417faa98e1358cd0f82f4ad2cdb4d155730c730b4792b",
+            "statement_id": "STMT-G-002"
+          },
+          {
+            "exact_quote": "Silence or non-attendance is not approval.",
+            "source_path": "case/sources/10-governance-note.md",
+            "source_sha256": "60d0bad3593659c8901417faa98e1358cd0f82f4ad2cdb4d155730c730b4792b",
+            "statement_id": "STMT-G-003"
+          },
+          {
+            "exact_quote": "A decision record is valid only when it identifies the evidence version, decision owner, mandatory approvals, rationale, and open conditions.",
+            "source_path": "case/sources/10-governance-note.md",
+            "source_sha256": "60d0bad3593659c8901417faa98e1358cd0f82f4ad2cdb4d155730c730b4792b",
+            "statement_id": "STMT-G-004"
+          },
+          {
+            "exact_quote": "The alignment facilitator may present options and unresolved trade-offs but may not select an option.",
+            "source_path": "case/sources/10-governance-note.md",
+            "source_sha256": "60d0bad3593659c8901417faa98e1358cd0f82f4ad2cdb4d155730c730b4792b",
+            "statement_id": "STMT-G-005"
+          }
+        ],
+        "decision_question": "Which mandatory approvals and conditions must accompany the sponsor\u2019s final go/no-go record?",
+        "id": "ISSUE-009",
+        "severity": "CRITICAL",
+        "summary": "The sponsor owns the final business decision, but named control owners retain mandatory scoped approvals.",
+        "topic_id": "decision_authority",
+        "type": "MANDATORY_APPROVAL_CHAIN"
+      },
+      {
+        "citations": [
+          {
+            "exact_quote": "The onboarding flow must remain usable with keyboard-only navigation before public launch.",
+            "source_path": "case/sources/09-customer-panel.md",
+            "source_sha256": "fc87db1c22b206c69fca269ebfd342df8a1990247343f7e9fa8ed4b4ec6d8ad7",
+            "statement_id": "STMT-CU-002"
+          }
+        ],
+        "decision_question": "Where is the keyboard-only accessibility test evidence required before public launch?",
+        "id": "ISSUE-010",
+        "severity": "HIGH",
+        "summary": "The case states a keyboard-only acceptance criterion but contains no completed accessibility test result.",
+        "topic_id": "accessibility",
+        "type": "MISSING_EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Provider output is a proposal; deterministic evidence controls produced this trusted packet.",
+      "No issue is a sentiment, motive, personality, or resistance assessment.",
+      "Options are not ranked and no option is selected by the agent.",
+      "Only named humans may confirm analysis, grant approvals, or record a decision."
+    ],
+    "options": [
+      {
+        "conditions": [
+          "All mandatory approvals recorded before production."
+        ],
+        "description": "Launch all standard-risk traffic in all three markets on the sponsor target date.",
+        "id": "OPT-A",
+        "impacts": [
+          {
+            "explanation": "Does not resolve training or support lead-time conflict.",
+            "impact": "CONFLICTS",
+            "issue_id": "ISSUE-001"
+          },
+          {
+            "explanation": "Conflicts with pilot, ramp, and Market Three readiness evidence.",
+            "impact": "CONFLICTS",
+            "issue_id": "ISSUE-002"
+          },
+          {
+            "explanation": "Manual-review exception cohort and customer explanation remain undefined.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-003"
+          },
+          {
+            "explanation": "Conflicts with consent-before-production and Market Three legal conditions.",
+            "impact": "CONFLICTS",
+            "issue_id": "ISSUE-004"
+          },
+          {
+            "explanation": "Expected demand remains above safe operations capacity.",
+            "impact": "CONFLICTS",
+            "issue_id": "ISSUE-005"
+          },
+          {
+            "explanation": "Required temporary capacity is not funded.",
+            "impact": "CONFLICTS",
+            "issue_id": "ISSUE-006"
+          },
+          {
+            "explanation": "Training and support lead times are not closed.",
+            "impact": "CONFLICTS",
+            "issue_id": "ISSUE-007"
+          },
+          {
+            "explanation": "Vendor and monitoring dependencies remain date-sensitive.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-008"
+          },
+          {
+            "explanation": "Option is invalid without every mandatory scoped approval.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-009"
+          },
+          {
+            "explanation": "No accessibility test evidence is supplied.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-010"
+          }
+        ],
+        "label": "Full three-market launch on 15 October"
+      },
+      {
+        "conditions": [
+          "Exclude Market Three until legal and support evidence is approved.",
+          "Cap traffic at ten percent for fourteen days.",
+          "Define promotion metrics, queue thresholds, and rollback conditions."
+        ],
+        "description": "Pilot in ready markets with manual-review exceptions and explicit promotion conditions.",
+        "id": "OPT-B",
+        "impacts": [
+          {
+            "explanation": "Preserves the date for a bounded pilot but not a full launch.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-001"
+          },
+          {
+            "explanation": "Matches the Risk pilot limit and current support feasibility.",
+            "impact": "SUPPORTS",
+            "issue_id": "ISSUE-002"
+          },
+          {
+            "explanation": "Supports manual exceptions but still requires exact cohort and notice wording.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-003"
+          },
+          {
+            "explanation": "Can exclude Market Three, but consent must still be approved before pilot traffic.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-004"
+          },
+          {
+            "explanation": "Reduces demand; queue limits and capacity evidence remain conditions.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-005"
+          },
+          {
+            "explanation": "May avoid temporary reviewers, subject to measured pilot demand.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-006"
+          },
+          {
+            "explanation": "Current support can cover the pilot; full-launch training remains open.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-007"
+          },
+          {
+            "explanation": "Technically feasible only if certificate and monitoring conditions close.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-008"
+          },
+          {
+            "explanation": "Still requires all scoped mandatory approvals and sponsor decision.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-009"
+          },
+          {
+            "explanation": "No accessibility test evidence is supplied.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-010"
+          }
+        ],
+        "label": "Controlled ten-percent pilot on 15 October"
+      },
+      {
+        "conditions": [
+          "Sponsor records a revised date.",
+          "Capacity and budget plan is approved.",
+          "All mandatory readiness evidence is attached."
+        ],
+        "description": "Move the full launch and close legal, capacity, training, support, and technical conditions first.",
+        "id": "OPT-C",
+        "impacts": [
+          {
+            "explanation": "Creates time to satisfy training and support lead-time conditions.",
+            "impact": "SUPPORTS",
+            "issue_id": "ISSUE-001"
+          },
+          {
+            "explanation": "Supports full scope later but the ramp versus full-release choice remains.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-002"
+          },
+          {
+            "explanation": "Time alone does not define the manual-review exception cohort.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-003"
+          },
+          {
+            "explanation": "Allows legal wording and controller disclosure to close before launch.",
+            "impact": "SUPPORTS",
+            "issue_id": "ISSUE-004"
+          },
+          {
+            "explanation": "Allows capacity remediation but does not select or fund it.",
+            "impact": "PARTIAL",
+            "issue_id": "ISSUE-005"
+          },
+          {
+            "explanation": "The EUR 40,000 capacity gap still needs a decision.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-006"
+          },
+          {
+            "explanation": "Allows required training and support preparation.",
+            "impact": "SUPPORTS",
+            "issue_id": "ISSUE-007"
+          },
+          {
+            "explanation": "Allows vendor and monitoring dependencies to close.",
+            "impact": "SUPPORTS",
+            "issue_id": "ISSUE-008"
+          },
+          {
+            "explanation": "Still requires all scoped approvals and sponsor decision.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-009"
+          },
+          {
+            "explanation": "Accessibility evidence must still be produced.",
+            "impact": "UNRESOLVED",
+            "issue_id": "ISSUE-010"
+          }
+        ],
+        "label": "Delay full launch until readiness conditions are closed"
+      }
+    ],
+    "run_id": "RUN-PUBLIC-DEMO-001",
+    "schema_version": "1.0.0",
+    "status": "AWAITING_HUMAN_REVIEW"
+  },
+  "analysis_digest": "fc5909dfd2f17e6ad5aebe12419e885357ba4d061a0eaa80060846fc615bf2b3",
+  "business_decision": {
+    "analysis_digest": "fc5909dfd2f17e6ad5aebe12419e885357ba4d061a0eaa80060846fc615bf2b3",
+    "approvals": [
+      {
+        "approver_id": "USR-STK-COMPLIANCE",
+        "authority_scope": "MANDATORY_LEGAL_APPROVAL",
+        "comment": "Recorded by the named authority for the fictional demonstration.",
+        "conditions": [
+          "Deploy approved consent and controller wording before pilot traffic."
+        ],
+        "outcome": "CONDITIONAL",
+        "stakeholder_id": "STK-COMPLIANCE"
+      },
+      {
+        "approver_id": "USR-STK-RISK",
+        "authority_scope": "MANDATORY_RISK_APPROVAL",
+        "comment": "Recorded by the named authority for the fictional demonstration.",
+        "conditions": [],
+        "outcome": "APPROVED",
+        "stakeholder_id": "STK-RISK"
+      },
+      {
+        "approver_id": "USR-STK-FINANCE",
+        "authority_scope": "MANDATORY_BUDGET_APPROVAL",
+        "comment": "Recorded by the named authority for the fictional demonstration.",
+        "conditions": [],
+        "outcome": "APPROVED",
+        "stakeholder_id": "STK-FINANCE"
+      },
+      {
+        "approver_id": "USR-STK-ENGINEERING",
+        "authority_scope": "MANDATORY_TECHNICAL_READINESS_APPROVAL",
+        "comment": "Recorded by the named authority for the fictional demonstration.",
+        "conditions": [
+          "Attach the vendor certificate and monitoring runbook before activation."
+        ],
+        "outcome": "CONDITIONAL",
+        "stakeholder_id": "STK-ENGINEERING"
+      },
+      {
+        "approver_id": "USR-STK-OPS",
+        "authority_scope": "MANDATORY_OPERATIONAL_READINESS_APPROVAL",
+        "comment": "Recorded by the named authority for the fictional demonstration.",
+        "conditions": [
+          "Stop promotion when the manual-review queue exceeds the agreed threshold."
+        ],
+        "outcome": "CONDITIONAL",
+        "stakeholder_id": "STK-OPS"
+      }
+    ],
+    "artifact_digest": "79cadb2aa17a9af5cf03b11103639bb2062f7ed9f94c7c1517b00d81e937a7bb",
+    "decision_id": "DECISION-RUN-PUBLIC-DEMO-001",
+    "decision_owner_id": "STK-SPONSOR",
+    "open_conditions": [
+      "Close approved legal wording before pilot traffic.",
+      "Attach vendor-certificate and monitoring evidence.",
+      "Stop promotion if the manual-review queue exceeds the agreed threshold."
+    ],
+    "outcome": "CONDITIONAL_GO",
+    "rationale": "The sponsor selected the controlled ten-percent pilot after the five scoped authorities recorded their positions. Promotion remains a separate human decision.",
+    "recorded_at": "2026-08-03T13:00:00Z",
+    "run_id": "RUN-PUBLIC-DEMO-001",
+    "selected_option_id": "OPT-B"
+  },
+  "packet_type": "HUMAN_CONFIRMED_ALIGNMENT_PACKET",
+  "review_status": "CONFIRMED"
+}

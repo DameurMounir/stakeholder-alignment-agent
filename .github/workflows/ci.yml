@@ -67,7 +67,8 @@ jobs:
           uv run python scripts/build_fixture.py
           uv run python scripts/evaluate_rule_baseline.py
           uv run python scripts/build_openai_result.py
-          git diff --exit-code -- schemas case/fixtures evaluation/results
+          uv run python scripts/build_demo_packet.py
+          git diff --exit-code -- schemas case/fixtures evaluation/results examples
 
       - name: Public-boundary and static-security controls
         run: |

@@ -1,0 +1,39 @@
+name: Methodology question
+description: Discuss the BSA method, authority model, traceability, or evaluation boundary.
+title: "[Method]: "
+labels: ["methodology", "discussion"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Questions are welcome. Keep examples fictional or public and do not
+        provide confidential stakeholder evidence.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Method area
+      options:
+        - Decision framing
+        - Stakeholder and authority register
+        - Evidence capture and traceability
+        - Alignment issue taxonomy
+        - Option-impact matrix
+        - Human review and approvals
+        - Evaluation and limitations
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question or proposed improvement
+      description: Identify the artifact, control, or branch involved.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Evidence and rationale
+      description: Explain the business-analysis or governance benefit.
+    validations:
+      required: true
