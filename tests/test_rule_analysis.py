@@ -15,7 +15,7 @@ def test_rule_analysis_is_exact_and_source_linked() -> None:
         repo_root=ROOT,
         pack=pack,
         run_id="RUN-BASELINE-001",
-        created_at=datetime(2026, 9, 18, 12, tzinfo=UTC),
+        created_at=datetime(2026, 8, 3, 12, tzinfo=UTC),
     )
     assert len(result.issues) == 10
     assert len(result.options) == 3

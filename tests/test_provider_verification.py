@@ -25,7 +25,7 @@ def test_rule_proposal_passes_deterministic_verification() -> None:
         pack=pack,
         proposal=proposal,
         run_id="RUN-VERIFY-001",
-        created_at=datetime(2026, 9, 18, 12, tzinfo=UTC),
+        created_at=datetime(2026, 8, 3, 12, tzinfo=UTC),
     )
     assert result.artifact_digest == pack.artifact_digest
     assert result.status.value == "AWAITING_HUMAN_REVIEW"

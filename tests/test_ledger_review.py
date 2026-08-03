@@ -30,7 +30,7 @@ def test_confirm_review_is_digest_bound_and_hash_chained(tmp_path: Path) -> None
     token = ledger.issue_review_token(
         analysis.run_id,
         nonce="nonce-for-review-00000001",
-        issued_at=datetime(2026, 9, 18, 13, tzinfo=UTC),
+        issued_at=datetime(2026, 8, 3, 13, tzinfo=UTC),
     )
     command = ReviewCommand(
         run_id=analysis.run_id,

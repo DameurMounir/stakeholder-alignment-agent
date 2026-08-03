@@ -1,6 +1,6 @@
 # Rule-baseline evaluation
 
-- Evaluation: `STAKEHOLDER-ALIGNMENT-RULE-BASELINE-2026-09-18`
+- Evaluation: `STAKEHOLDER-ALIGNMENT-RULE-BASELINE-2026-08-03`
 - Case: `ATLAS-ALIGN-001`
 - Adapter: `rule`
 - Status: `REPRODUCED`

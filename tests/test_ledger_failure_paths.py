@@ -29,7 +29,7 @@ def _record(analysis, digest: str, **overrides: object) -> DecisionRecord:
         "run_id": analysis.run_id,
         "artifact_digest": analysis.artifact_digest,
         "analysis_digest": digest,
-        "recorded_at": datetime(2026, 9, 18, 14, tzinfo=UTC),
+        "recorded_at": datetime(2026, 8, 3, 14, tzinfo=UTC),
         "decision_owner_id": "STK-SPONSOR",
         "outcome": "NO_GO",
         "selected_option_id": None,

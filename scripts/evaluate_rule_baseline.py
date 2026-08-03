@@ -43,7 +43,7 @@ def evaluate() -> dict[str, Any]:
     analysis = AlignmentService(ROOT).analyze(
         provider=RuleProvider(ROOT),
         run_id="RUN-EVALUATION-001",
-        created_at=datetime(2026, 9, 18, 12, tzinfo=UTC),
+        created_at=datetime(2026, 8, 3, 12, tzinfo=UTC),
     )
     predicted = analysis.model_dump(mode="json")
 
@@ -76,7 +76,7 @@ def evaluate() -> dict[str, Any]:
     all_statement_ids = set(answer_key["expected_statement_ids"])
 
     result: dict[str, Any] = {
-        "evaluation_id": "STAKEHOLDER-ALIGNMENT-RULE-BASELINE-2026-09-18",
+        "evaluation_id": "STAKEHOLDER-ALIGNMENT-RULE-BASELINE-2026-08-03",
         "case_id": analysis.case_id,
         "adapter": "rule",
         "status": "REPRODUCED",
