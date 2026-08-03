@@ -41,7 +41,10 @@ def build_rule_analysis(
     issues: list[AlignmentIssue] = []
     for item in config["issues"]:
         try:
-            citations = tuple(repository.citation_for(statements[sid]) for sid in item["statement_ids"])
+            citations = tuple(
+                repository.citation_for(statements[sid])
+                for sid in item["statement_ids"]
+            )
         except KeyError as exc:
             raise RuleConfigurationError(f"unknown statement in issue: {exc.args[0]}") from exc
         issues.append(
@@ -90,7 +93,8 @@ def build_rule_analysis(
         approval_requirements=approvals,
         limitations=(
             "The rule baseline is transparently tuned to this frozen synthetic case.",
-            "Issue labels are decision-support hypotheses, not stakeholder intent or sentiment scores.",
+            "Issue labels are decision-support hypotheses, not stakeholder intent or "
+            "sentiment scores.",
             "Options are compared but not ranked or recommended.",
             "Only named humans may confirm analysis, grant approvals, or record a decision.",
         ),

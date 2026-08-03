@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "ApprovalOutcome": {
+      "enum": [
+        "APPROVED",
+        "CONDITIONAL",
+        "REFUSED"
+      ],
+      "title": "ApprovalOutcome",
+      "type": "string"
+    },
+    "ApprovalRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "approver_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "title": "Approver Id",
+          "type": "string"
+        },
+        "authority_scope": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Authority Scope",
+          "type": "string"
+        },
+        "comment": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Comment",
+          "type": "string"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/ApprovalOutcome"
+        },
+        "stakeholder_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "title": "Stakeholder Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stakeholder_id",
+        "authority_scope",
+        "approver_id",
+        "outcome",
+        "comment"
+      ],
+      "title": "ApprovalRecord",
+      "type": "object"
+    },
+    "DecisionOutcome": {
+      "enum": [
+        "GO",
+        "CONDITIONAL_GO",
+        "NO_GO"
+      ],
+      "title": "DecisionOutcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysis_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Analysis Digest",
+      "type": "string"
+    },
+    "approvals": {
+      "items": {
+        "$ref": "#/$defs/ApprovalRecord"
+      },
+      "title": "Approvals",
+      "type": "array"
+    },
+    "artifact_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Artifact Digest",
+      "type": "string"
+    },
+    "decision_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "decision_owner_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "title": "Decision Owner Id",
+      "type": "string"
+    },
+    "open_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Conditions",
+      "type": "array"
+    },
+    "outcome": {
+      "$ref": "#/$defs/DecisionOutcome"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    },
+    "recorded_at": {
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "selected_option_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Selected Option Id"
+    }
+  },
+  "required": [
+    "decision_id",
+    "run_id",
+    "artifact_digest",
+    "analysis_digest",
+    "recorded_at",
+    "decision_owner_id",
+    "outcome",
+    "selected_option_id",
+    "rationale",
+    "open_conditions",
+    "approvals"
+  ],
+  "title": "DecisionRecord",
+  "type": "object"
+}

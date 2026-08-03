@@ -3,11 +3,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 from stakeholder_alignment_agent.adapters.fixture import FixtureProvider
 from stakeholder_alignment_agent.adapters.rule import RuleProvider
+from stakeholder_alignment_agent.application.ports import AnalysisProvider
 from stakeholder_alignment_agent.application.renderer import render_json, render_markdown
 from stakeholder_alignment_agent.application.review_service import ReviewService
 from stakeholder_alignment_agent.application.service import AlignmentService
@@ -16,18 +17,19 @@ from stakeholder_alignment_agent.infrastructure.case_repository import CaseRepos
 from stakeholder_alignment_agent.infrastructure.ledger import SQLiteLedger
 
 
-def _provider(name: str, root: Path):
+def _provider(name: str, root: Path) -> AnalysisProvider:
     if name == "rule":
         return RuleProvider(root)
     if name == "fixture":
         return FixtureProvider(root)
     if name == "openai":
-        from openai import OpenAI
-        from stakeholder_alignment_agent.adapters.openai import OpenAIProvider
-
         model = os.environ.get("OPENAI_MODEL", "").strip()
         if not model:
             raise ValueError("OPENAI_MODEL is required for the openai provider")
+        from openai import OpenAI
+
+        from stakeholder_alignment_agent.adapters.openai import OpenAIProvider
+
         return OpenAIProvider(OpenAI(), model=model)
     raise ValueError(f"unsupported provider: {name}")
 
@@ -52,7 +54,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     review = commands.add_parser("review")
     review.add_argument("--run-id", required=True)
-    review.add_argument("--action", choices=("CONFIRM", "REQUEST_REVISION", "REJECT"), required=True)
+    review.add_argument(
+        "--action",
+        choices=("CONFIRM", "REQUEST_REVISION", "REJECT"),
+        required=True,
+    )
     review.add_argument("--actor-id", required=True)
     review.add_argument("--comment", required=True)
     review.add_argument("--nonce", required=True)
@@ -85,18 +91,34 @@ def main(argv: Sequence[str] | None = None) -> int:
             provider=_provider(args.provider, root), run_id=args.run_id
         )
         digest = ledger.save_analysis(result)
-        print(json.dumps({"run_id": result.run_id, "status": result.status.value, "analysis_digest": digest}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "run_id": result.run_id,
+                    "status": result.status.value,
+                    "analysis_digest": digest,
+                },
+                indent=2,
+            )
+        )
         return 0
 
     if args.command == "show":
         analysis, digest, status = ledger.load_analysis(args.run_id)
         decision = ledger.load_decision(args.run_id)
-        print(json.dumps({
-            "status": status.value,
-            "analysis_digest": digest,
-            "analysis": analysis.model_dump(mode="json"),
-            "decision": None if decision is None else decision[0].model_dump(mode="json"),
-        }, indent=2))
+        print(
+            json.dumps(
+                {
+                    "status": status.value,
+                    "analysis_digest": digest,
+                    "analysis": analysis.model_dump(mode="json"),
+                    "decision": (
+                        None if decision is None else decision[0].model_dump(mode="json")
+                    ),
+                },
+                indent=2,
+            )
+        )
         return 0
 
     review_service = ReviewService(root, ledger)
@@ -128,11 +150,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         loaded_decision = ledger.load_decision(args.run_id)
         decision_record = None if loaded_decision is None else loaded_decision[0]
         content = (
-            render_json(analysis, status=status, analysis_digest=digest, decision=decision_record)
+            render_json(
+                analysis,
+                status=status,
+                analysis_digest=digest,
+                decision=decision_record,
+            )
             if args.format == "json"
-            else render_markdown(analysis, status=status, analysis_digest=digest, decision=decision_record)
+            else render_markdown(
+                analysis,
+                status=status,
+                analysis_digest=digest,
+                decision=decision_record,
+            )
         )
-        output = args.output or root / "outputs" / f"{args.run_id}.{args.format == 'json' and 'json' or 'md'}"
+        suffix = "json" if args.format == "json" else "md"
+        output = args.output or root / "outputs" / f"{args.run_id}.{suffix}"
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(content, encoding="utf-8")
         print(output)

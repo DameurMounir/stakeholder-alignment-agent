@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "ApprovalOutcome": {
+      "enum": [
+        "APPROVED",
+        "CONDITIONAL",
+        "REFUSED"
+      ],
+      "title": "ApprovalOutcome",
+      "type": "string"
+    },
+    "ApprovalRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "approver_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "title": "Approver Id",
+          "type": "string"
+        },
+        "authority_scope": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Authority Scope",
+          "type": "string"
+        },
+        "comment": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Comment",
+          "type": "string"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/ApprovalOutcome"
+        },
+        "stakeholder_id": {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "title": "Stakeholder Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stakeholder_id",
+        "authority_scope",
+        "approver_id",
+        "outcome",
+        "comment"
+      ],
+      "title": "ApprovalRecord",
+      "type": "object"
+    },
+    "DecisionOutcome": {
+      "enum": [
+        "GO",
+        "CONDITIONAL_GO",
+        "NO_GO"
+      ],
+      "title": "DecisionOutcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "approvals": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ApprovalRecord"
+      },
+      "title": "Approvals",
+      "type": "array"
+    },
+    "decision_owner_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "title": "Decision Owner Id",
+      "type": "string"
+    },
+    "open_conditions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Conditions",
+      "type": "array"
+    },
+    "outcome": {
+      "$ref": "#/$defs/DecisionOutcome"
+    },
+    "rationale": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "selected_option_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selected Option Id"
+    }
+  },
+  "required": [
+    "run_id",
+    "decision_owner_id",
+    "outcome",
+    "rationale"
+  ],
+  "title": "DecisionCommand",
+  "type": "object"
+}

@@ -4,10 +4,11 @@ import hashlib
 import json
 import secrets
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from stakeholder_alignment_agent.domain.enums import AnalysisStatus, ReviewAction
 from stakeholder_alignment_agent.domain.models import AlignmentAnalysis
@@ -161,7 +162,10 @@ class SQLiteLedger:
                     run_id=analysis.run_id,
                     event_type="ANALYSIS_CREATED",
                     actor_id="SYSTEM",
-                    payload={"analysis_digest": digest, "artifact_digest": analysis.artifact_digest},
+                    payload={
+                        "analysis_digest": digest,
+                        "artifact_digest": analysis.artifact_digest,
+                    },
                     created_at=analysis.created_at,
                 )
                 connection.execute("COMMIT")
@@ -210,7 +214,12 @@ class SQLiteLedger:
                 raise ReplayError("review nonce already exists") from exc
         return token
 
-    def apply_review(self, command: ReviewCommand, *, reviewed_at: datetime | None = None) -> AnalysisStatus:
+    def apply_review(
+        self,
+        command: ReviewCommand,
+        *,
+        reviewed_at: datetime | None = None,
+    ) -> AnalysisStatus:
         now = reviewed_at or datetime.now(UTC)
         next_status = {
             ReviewAction.CONFIRM: AnalysisStatus.CONFIRMED,
@@ -291,7 +300,12 @@ class SQLiteLedger:
                     INSERT INTO decisions(run_id, decision_json, decision_digest, recorded_at)
                     VALUES (?, ?, ?, ?)
                     """,
-                    (record.run_id, canonical_json(payload), digest, record.recorded_at.isoformat()),
+                    (
+                        record.run_id,
+                        canonical_json(payload),
+                        digest,
+                        record.recorded_at.isoformat(),
+                    ),
                 )
                 self._append_event(
                     connection,

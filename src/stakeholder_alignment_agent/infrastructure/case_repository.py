@@ -34,14 +34,21 @@ class CaseRepository:
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
     def _safe_case_path(self, relative: str, *, allow_expected: bool = False) -> Path:
-        candidate = (self._root / relative).resolve()
+        relative_path = Path(relative)
+        if relative_path.is_absolute():
+            raise CaseIntegrityError(f"absolute case path is forbidden: {relative}")
+        requested = self._root / relative_path
+        current = self._root
+        for part in relative_path.parts:
+            current = current / part
+            if current.is_symlink():
+                raise CaseIntegrityError(f"symlink evidence is forbidden: {relative}")
+        candidate = requested.resolve()
         if self._case not in candidate.parents:
             raise CaseIntegrityError(f"path escapes case boundary: {relative}")
         expected = self._case / "expected"
         if not allow_expected and (candidate == expected or expected in candidate.parents):
             raise CaseIntegrityError("runtime access to evaluator-only material is forbidden")
-        if candidate.is_symlink():
-            raise CaseIntegrityError(f"symlink evidence is forbidden: {relative}")
         return candidate
 
     def verify_manifest(self) -> dict[str, Any]:
@@ -69,9 +76,15 @@ class CaseRepository:
         pack = CasePack(
             case_id=statement_payload["case_id"],
             artifact_digest=manifest["artifact_digest"],
-            stakeholders=tuple(Stakeholder.model_validate(item) for item in stakeholder_payload["stakeholders"]),
+            stakeholders=tuple(
+                Stakeholder.model_validate(item)
+                for item in stakeholder_payload["stakeholders"]
+            ),
             topics=tuple(Topic.model_validate(item) for item in topic_payload["topics"]),
-            statements=tuple(Statement.model_validate(item) for item in statement_payload["statements"]),
+            statements=tuple(
+                Statement.model_validate(item)
+                for item in statement_payload["statements"]
+            ),
         )
         for statement in pack.statements:
             source = self._safe_case_path(statement.source_path)

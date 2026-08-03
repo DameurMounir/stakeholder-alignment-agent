@@ -34,3 +34,18 @@ def test_confirmed_packet_marks_business_decision_not_recorded() -> None:
     assert "Business decision: `NOT_RECORDED`" in content
     assert "Decision options — not ranked" in content
     assert "STMT-C-001" in content
+
+
+def test_json_export_is_blocked_before_confirmation() -> None:
+    from stakeholder_alignment_agent.application.renderer import render_json
+
+    analysis = AlignmentService(ROOT).analyze(
+        provider=RuleProvider(ROOT), run_id="RUN-EXPORT-JSON-001"
+    )
+    with pytest.raises(ExportNotAllowed):
+        render_json(
+            analysis,
+            status=AnalysisStatus.AWAITING_HUMAN_REVIEW,
+            analysis_digest="a" * 64,
+            decision=None,
+        )

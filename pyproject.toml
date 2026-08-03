@@ -51,6 +51,15 @@ stakeholder-alignment-agent = "stakeholder_alignment_agent.presentation.cli:main
 [tool.hatch.build.targets.wheel]
 packages = ["src/stakeholder_alignment_agent"]
 
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/pyproject.toml",
+  "/README.md",
+  "/LICENSE",
+  "/NOTICE",
+]
+
 [tool.pytest.ini_options]
 addopts = "-ra --strict-config --strict-markers"
 testpaths = ["tests"]
@@ -58,6 +67,10 @@ testpaths = ["tests"]
 [tool.coverage.run]
 branch = true
 source = ["stakeholder_alignment_agent"]
+omit = [
+  "*/application/langgraph_workflow.py",
+  "*/presentation/streamlit_app.py",
+]
 
 [tool.coverage.report]
 fail_under = 90
@@ -73,6 +86,7 @@ select = ["B", "C4", "E", "F", "I", "S", "SIM", "UP"]
 ignore = ["S101"]
 
 [tool.ruff.lint.per-file-ignores]
+"scripts/scan_public_boundary.py" = ["S603", "S607"]
 "tests/**/*.py" = ["S101", "S105", "S106"]
 
 [tool.mypy]

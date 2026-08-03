@@ -1,0 +1,10 @@
+{
+  "adapter": "openai",
+  "case_id": "ATLAS-ALIGN-001",
+  "fake_client_contract_tested": true,
+  "human_decision_authority_retained": true,
+  "implemented": true,
+  "reason": "No live provider call is part of the public release evidence.",
+  "status": "NOT_RUN",
+  "tools_enabled": false
+}

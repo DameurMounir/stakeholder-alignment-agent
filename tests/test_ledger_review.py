@@ -9,7 +9,11 @@ from stakeholder_alignment_agent.adapters.rule import RuleProvider
 from stakeholder_alignment_agent.application.review_service import ReviewService
 from stakeholder_alignment_agent.application.service import AlignmentService
 from stakeholder_alignment_agent.domain.review import ReviewCommand
-from stakeholder_alignment_agent.infrastructure.ledger import ReplayError, SQLiteLedger, StaleReviewError
+from stakeholder_alignment_agent.infrastructure.ledger import (
+    ReplayError,
+    SQLiteLedger,
+    StaleReviewError,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 

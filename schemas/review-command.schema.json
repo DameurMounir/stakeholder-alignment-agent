@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "ReviewAction": {
+      "enum": [
+        "CONFIRM",
+        "REQUEST_REVISION",
+        "REJECT"
+      ],
+      "title": "ReviewAction",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "$ref": "#/$defs/ReviewAction"
+    },
+    "actor_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "analysis_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Analysis Digest",
+      "type": "string"
+    },
+    "artifact_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Artifact Digest",
+      "type": "string"
+    },
+    "comment": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Comment",
+      "type": "string"
+    },
+    "nonce": {
+      "maxLength": 200,
+      "minLength": 16,
+      "title": "Nonce",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^[A-Z][A-Z0-9_-]{2,63}$",
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "action",
+    "actor_id",
+    "comment",
+    "nonce",
+    "artifact_digest",
+    "analysis_digest"
+  ],
+  "title": "ReviewCommand",
+  "type": "object"
+}

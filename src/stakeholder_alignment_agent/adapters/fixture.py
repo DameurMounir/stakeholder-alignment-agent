@@ -11,7 +11,9 @@ class FixtureProvider:
     """Stable offline adapter used for integration and failure-path tests."""
 
     def __init__(self, repo_root: Path) -> None:
-        self._path = (repo_root.resolve() / "case" / "fixtures" / "provider-proposal.json").resolve()
+        self._path = (
+            repo_root.resolve() / "case" / "fixtures" / "provider-proposal.json"
+        ).resolve()
 
     @property
     def name(self) -> str:

@@ -1,0 +1,49 @@
+{
+  "adapter": "rule",
+  "authority_contract": {
+    "agent_recorded_decision": false,
+    "agent_selected_option": false,
+    "human_confirmation_required": true,
+    "mandatory_scoped_approvals": 5
+  },
+  "case_id": "ATLAS-ALIGN-001",
+  "claims": {
+    "business_outcome": false,
+    "generalization": false,
+    "model_accuracy": false
+  },
+  "evaluation_id": "STAKEHOLDER-ALIGNMENT-RULE-BASELINE-2026-09-18",
+  "evidence_contract": {
+    "all_source_hashes_present": true,
+    "citation_occurrences": 40,
+    "registered_statements": 42,
+    "unique_cited_statements": 37,
+    "unknown_citations": [],
+    "untrusted_instruction_cited": false
+  },
+  "issue_detection": {
+    "expected": 10,
+    "f1": 1.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "precision": 1.0,
+    "predicted": 10,
+    "recall": 1.0,
+    "true_positives": 10
+  },
+  "limitations": [
+    "The rule adapter is intentionally tuned to this frozen synthetic case.",
+    "The answer key is evaluator-only and is not read by runtime adapters.",
+    "Exact agreement does not establish performance on unseen evidence.",
+    "No live OpenAI evaluation was run for this release."
+  ],
+  "option_contract": {
+    "all_issues_assessed_per_option": true,
+    "exact_match": true,
+    "expected": 3,
+    "predicted": 3,
+    "ranked_or_recommended": false
+  },
+  "scope": "one frozen fictional case",
+  "status": "REPRODUCED"
+}

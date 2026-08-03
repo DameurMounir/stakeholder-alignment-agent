@@ -4,7 +4,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from stakeholder_alignment_agent.domain.enums import ApprovalOutcome, DecisionOutcome
-from stakeholder_alignment_agent.domain.review import DecisionCommand, DecisionRecord, ReviewCommand, ReviewToken
+from stakeholder_alignment_agent.domain.review import (
+    DecisionCommand,
+    DecisionRecord,
+    ReviewCommand,
+    ReviewToken,
+)
 from stakeholder_alignment_agent.infrastructure.case_repository import CaseRepository
 from stakeholder_alignment_agent.infrastructure.ledger import SQLiteLedger, StaleReviewError
 
@@ -35,7 +40,9 @@ class ReviewService:
         if current.artifact_digest != analysis.artifact_digest:
             raise StaleReviewError("analysis is stale against the current case")
         if command.decision_owner_id != "STK-SPONSOR":
-            raise DecisionValidationError("only the recorded executive sponsor may own the final decision")
+            raise DecisionValidationError(
+                "only the recorded executive sponsor may own the final decision"
+            )
         option_ids = {item.id for item in analysis.options}
         if command.selected_option_id is not None and command.selected_option_id not in option_ids:
             raise DecisionValidationError("selected option is not part of the confirmed analysis")
@@ -50,9 +57,13 @@ class ReviewService:
             if supplied != required:
                 missing = sorted(required - supplied)
                 extra = sorted(supplied - required)
-                raise DecisionValidationError(f"approval coverage mismatch; missing={missing}, extra={extra}")
+                raise DecisionValidationError(
+                    f"approval coverage mismatch; missing={missing}, extra={extra}"
+                )
             if any(item.outcome == ApprovalOutcome.REFUSED for item in command.approvals):
-                raise DecisionValidationError("go decisions cannot contain a refused mandatory approval")
+                raise DecisionValidationError(
+                    "go decisions cannot contain a refused mandatory approval"
+                )
             if command.outcome == DecisionOutcome.GO and any(
                 item.outcome != ApprovalOutcome.APPROVED for item in command.approvals
             ):

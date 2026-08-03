@@ -110,7 +110,8 @@ def verify_proposal(
         options=options,
         approval_requirements=tuple(approvals),
         limitations=(
-            "Provider output is a proposal; deterministic evidence controls produced this trusted packet.",
+            "Provider output is a proposal; deterministic evidence controls produced this "
+            "trusted packet.",
             "No issue is a sentiment, motive, personality, or resistance assessment.",
             "Options are not ranked and no option is selected by the agent.",
             "Only named humans may confirm analysis, grant approvals, or record a decision.",

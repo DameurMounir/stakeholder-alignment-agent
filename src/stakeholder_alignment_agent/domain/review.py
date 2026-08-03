@@ -52,6 +52,11 @@ class DecisionCommand(StrictModel):
 
     @model_validator(mode="after")
     def validate_outcome_shape(self) -> "DecisionCommand":
+        approval_keys = [
+            (item.stakeholder_id, item.authority_scope) for item in self.approvals
+        ]
+        if len(approval_keys) != len(set(approval_keys)):
+            raise ValueError("approval records must be unique by stakeholder and authority scope")
         if self.outcome in {DecisionOutcome.GO, DecisionOutcome.CONDITIONAL_GO}:
             if self.selected_option_id is None:
                 raise ValueError("go decisions require a human-selected option")
